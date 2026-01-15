@@ -1,35 +1,18 @@
-import React, { useState } from 'react'
+import { Routes, Route } from "react-router-dom"
+import Home from "./components/Home"
+import About from "./components/About"
+import Navbar from "./components/Navbar"
 
 const App = () => {
-  const [num, setNum] = useState(0)
-function increment(){
-setNum(num+1)
-}
-function decrement(){
-setNum(num-1)
-}
-
-
   return (
-    <>
-      <h1 className="bg-pink-400 text-4xl m-6 flex flex-col items-center justify-center">
-      {num}
-      </h1>
-      <div className="flex justify-center gap-6">
-        <button
-          className="px-7 py-5 bg-yellow-800 text-2xl rounded"
-          onClick={increment}
-        >
-          Increment
-        </button>
-        <button
-          className="px-7 py-5 bg-yellow-800 text-2xl rounded"
-          onClick={decrement}
-        >
-          Decrement
-        </button>
-      </div>
-    </>
+    <div>
+      <Navbar/>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path='/Navbar' element={<Navbar/>}/>
+    </Routes>
+        </div>
   )
 }
 
